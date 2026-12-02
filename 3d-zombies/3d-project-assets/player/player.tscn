@@ -1,20 +1,23 @@
-[gd_scene load_steps=3 format=3 uid="uid://bamksvvbdj5kn"]
+[gd_scene load_steps=4 format=3 uid="uid://bamksvvbdj5kn"]
 
+[ext_resource type="Script" uid="uid://dvijupcypwp2d" path="res://3d-project-assets/player/player.gd" id="1_3ssa6"]
 [ext_resource type="PackedScene" uid="uid://bik2iblr7wcxa" path="res://3d-project-assets/player/simple_gun/gun_model.glb" id="1_frr2p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5vdb1"]
 radius = 0.5126953
 height = 2.009575
 
-[node name="CharacterBody3D" type="CharacterBody3D"]
+[node name="sean" type="CharacterBody3D"]
 transform = Transform3D(1, 0, 6.981317e-05, 0, 1, 0, -6.981317e-05, 0, 1, 0.004779637, 0.99649704, 0.002019763)
+script = ExtResource("1_3ssa6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4755638e-05, 0.0045723915, -0.002240184)
 shape = SubResource("CapsuleShape3D_5vdb1")
 
 [node name="Camera3D" type="Camera3D" parent="."]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3981556e-07, 0.6301681, 0.0034462216)
 
-[node name="gun_model" parent="." instance=ExtResource("1_frr2p")]
-transform = Transform3D(-0.48090878, 0, 0.13684537, 0, 0.5, 0, -0.13684537, 0, -0.48090878, 0.62310684, 0.40857732, -0.7803089)
+[node name="gun_model" parent="Camera3D" instance=ExtResource("1_frr2p")]
+transform = Transform3D(-0.4809088, 0, 0.13684537, 0, 0.5, 0, -0.13684537, 0, -0.4809088, 0.6231071, -0.22159076, -0.7837552)
