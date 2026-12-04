@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bn1pnhhvc0wk6"]
+
+[ext_resource type="PackedScene" uid="uid://cbrpi8ndbhllu" path="res://3d-project-assets/player/projectile/projectile_3d.tscn" id="1_iflu3"]
+[ext_resource type="Script" uid="uid://fi755lgwy84n" path="res://3d-project-assets/bullet_3d.gd" id="1_sf6e1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sf6e1"]
+radius = 0.071777344
+height = 0.17376098
+
+[node name="Bullet3D" type="Area3D"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+top_level = true
+script = ExtResource("1_sf6e1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.009060697, 1.5033352e-10, 0.01249993)
+shape = SubResource("CapsuleShape3D_sf6e1")
+
+[node name="projectile3D" parent="." instance=ExtResource("1_iflu3")]
+transform = Transform3D(0.3054407, 0, 8.881784e-16, 0, 0.3054407, 0, -8.881784e-16, 0, 0.3054407, 0, 0, 0)

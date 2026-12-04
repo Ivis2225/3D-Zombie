@@ -1,7 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bamksvvbdj5kn"]
+[gd_scene load_steps=6 format=3 uid="uid://bamksvvbdj5kn"]
 
 [ext_resource type="Script" uid="uid://dvijupcypwp2d" path="res://3d-project-assets/player/player.gd" id="1_3ssa6"]
 [ext_resource type="PackedScene" uid="uid://bik2iblr7wcxa" path="res://3d-project-assets/player/simple_gun/gun_model.glb" id="1_frr2p"]
+[ext_resource type="Texture2D" uid="uid://dryhmso3nhf88" path="res://3d-project-assets/player/reticle.png" id="3_enghi"]
+[ext_resource type="PackedScene" uid="uid://bn1pnhhvc0wk6" path="res://3d-project-assets/bullet_3d.tscn" id="3_gfirh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5vdb1"]
 radius = 0.5126953
@@ -20,4 +22,25 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3981556e-07, 0.6301681, 0.0034462216)
 
 [node name="gun_model" parent="Camera3D" instance=ExtResource("1_frr2p")]
-transform = Transform3D(-0.4809088, 0, 0.13684537, 0, 0.5, 0, -0.13684537, 0, -0.4809088, 0.6231071, -0.22159076, -0.7837552)
+transform = Transform3D(-0.48090884, 0, 0.13684537, 0, 0.5, 0, -0.13684537, 0, -0.48090884, 0.6231071, -0.22159076, -0.78375524)
+
+[node name="Marker3D" type="Marker3D" parent="Camera3D"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.698172, -0.17078197, -1.0306358)
+
+[node name="Bullet3D" parent="Camera3D/Marker3D" instance=ExtResource("3_gfirh")]
+
+[node name="Reticle" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -43.5
+offset_right = 43.5
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_enghi")
+expand_mode = 1
