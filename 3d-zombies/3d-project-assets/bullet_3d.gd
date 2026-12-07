@@ -1,6 +1,6 @@
 extends Area3D
 
-const SPEED = 2.0
+const SPEED = 50.0
 const RANGE = 40.0
 
 var travelled_distance = 0.0
