@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 #aim down sights (right mouse / L2)
+const SPRINT_MULTIPLYER = 10.0
 const HIP_FOV = 75.0
 const AIM_FOV = 50.0             # smaller = more zoom when aiming
 const AIM_SPEED = 12.0           # how fast you go in and out of aim
@@ -58,6 +59,9 @@ func _physics_process(delta):
 	var input_direction_2D = Input.get_vector(
 		"move_left", "move_right", "move_forward", "move_back"
 	)
+	var sprinting= Input.is_action_just_pressed("sprint") and input_direction_2D.y <0 and not aiming
+	if sprinting:
+		move_multiplier=SPRINT_MULTIPLYER
 	var input_direction_3D = Vector3(
 		input_direction_2D.x, 0.0, input_direction_2D.y
 	)

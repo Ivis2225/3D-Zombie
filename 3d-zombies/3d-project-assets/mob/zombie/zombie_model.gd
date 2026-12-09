@@ -1,8 +1,4 @@
 extends Node3D
-## Wraps the Quaternius zombie model and plays its animations.
-## Other scripts (like the mob) can call play("Walk"), hurt(), play_once("Death"), etc.
-## Animations in this model: Walk, Run, Crawl, Idle, Punch, Idle_Attack, Run_Attack,
-## HitReact, Death, Jump, Jump_Idle, Jump_Land, Run_Arms, Wave, Yes, No
 
 const LOOPING = ["Walk", "Run", "Crawl", "Idle", "Run_Arms", "Jump_Idle"]
 
@@ -10,10 +6,16 @@ const LOOPING = ["Walk", "Run", "Crawl", "Idle", "Run_Arms", "Jump_Idle"]
 
 var one_shot_playing = false  # true while a play-once animation (like HitReact) is running
 
+const FLASH_TIME = 0.15
+var hit_material = StandardMaterial3D.new()
 
 func _ready():
 	animation_player.animation_finished.connect(_on_animation_finished)
 	play("Idle")
+	
+	hit_material.albedo_color = Color(1, 0, 0, 0.6)
+	hit_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	hit_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 
 #looping animations (Idle, Walk, Run...): ignored while a play-once animation is running
@@ -42,6 +44,17 @@ func play_once(anim_name: String) -> void:
 #part 8: same job as bat_model.hurt() in the tutorial
 func hurt() -> void:
 	play_once("HitReact")
+	flash()                                               
+
+
+#tints every part of the zombie red for a moment
+func flash() -> void:                                                          
+	var meshes = find_children("*", "MeshInstance3D", true, false)            
+	for mesh in meshes:                                                        
+		mesh.material_overlay = hit_material                                   
+	await get_tree().create_timer(FLASH_TIME).timeout                          
+	for mesh in meshes:                                                        
+		mesh.material_overlay = null                                           
 
 
 func _on_animation_finished(_anim_name):

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://cciw2d1x8ay3d"]
+[gd_scene format=3 uid="uid://cciw2d1x8ay3d"]
 
 [ext_resource type="Texture2D" uid="uid://tyiyru2mx0y4" path="res://3d-project-assets/level/checkboard.png" id="1_tex"]
 [ext_resource type="PackedScene" uid="uid://bamksvvbdj5kn" path="res://3d-project-assets/player/player.tscn" id="2_player"]
@@ -71,177 +71,177 @@ albedo_color = Color(0.32, 0.36, 0.42, 0.85)
 metallic = 0.4
 roughness = 0.05
 
-[node name="Game" type="Node3D"]
+[node name="Game" type="Node3D" unique_id=1711501117]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=820894160]
 environment = SubResource("Env")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=589752335]
 transform = Transform3D(0.707107, -0.612373, 0.353553, 0, 0.5, 0.866026, -0.707107, -0.612373, 0.353553, 0, 12, 0)
 shadow_enabled = true
 directional_shadow_max_distance = 60.0
 
-[node name="Grass" type="CSGBox3D" parent="."]
+[node name="Grass" type="CSGBox3D" parent="." unique_id=1657705805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(32, 1, 32)
 material = SubResource("M_grass")
 
-[node name="Fence" type="Node3D" parent="."]
+[node name="Fence" type="Node3D" parent="." unique_id=837128045]
 
-[node name="FenceBack" type="CSGBox3D" parent="Fence"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -16)
+[node name="FenceBack" type="CSGBox3D" parent="Fence" unique_id=1929877702]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.8, -16)
 use_collision = true
 size = Vector3(32, 1.6, 0.15)
 material = SubResource("M_wood")
 
-[node name="FenceLeft" type="CSGBox3D" parent="Fence"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.8, 0)
+[node name="FenceLeft" type="CSGBox3D" parent="Fence" unique_id=179440949]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -16, 0.8, 0)
 use_collision = true
 size = Vector3(0.15, 1.6, 32)
 material = SubResource("M_wood")
 
-[node name="FenceRight" type="CSGBox3D" parent="Fence"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.8, 0)
+[node name="FenceRight" type="CSGBox3D" parent="Fence" unique_id=62048976]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 16, 0.8, 0)
 use_collision = true
 size = Vector3(0.15, 1.6, 32)
 material = SubResource("M_wood")
 
-[node name="FenceFront" type="CSGBox3D" parent="Fence"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.8, 16)
+[node name="FenceFront" type="CSGBox3D" parent="Fence" unique_id=526252342]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 8, 0.8, 16)
 use_collision = true
 size = Vector3(16, 1.6, 0.15)
 material = SubResource("M_wood")
 
-[node name="PostBack0" type="CSGBox3D" parent="Fence"]
+[node name="PostBack0" type="CSGBox3D" parent="Fence" unique_id=2036943711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack1" type="CSGBox3D" parent="Fence"]
+[node name="PostBack1" type="CSGBox3D" parent="Fence" unique_id=833896302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack2" type="CSGBox3D" parent="Fence"]
+[node name="PostBack2" type="CSGBox3D" parent="Fence" unique_id=641888615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack3" type="CSGBox3D" parent="Fence"]
+[node name="PostBack3" type="CSGBox3D" parent="Fence" unique_id=1088797261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack4" type="CSGBox3D" parent="Fence"]
+[node name="PostBack4" type="CSGBox3D" parent="Fence" unique_id=736318144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack5" type="CSGBox3D" parent="Fence"]
+[node name="PostBack5" type="CSGBox3D" parent="Fence" unique_id=1269134266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack6" type="CSGBox3D" parent="Fence"]
+[node name="PostBack6" type="CSGBox3D" parent="Fence" unique_id=1308245080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack7" type="CSGBox3D" parent="Fence"]
+[node name="PostBack7" type="CSGBox3D" parent="Fence" unique_id=792058448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack8" type="CSGBox3D" parent="Fence"]
+[node name="PostBack8" type="CSGBox3D" parent="Fence" unique_id=875346210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack9" type="CSGBox3D" parent="Fence"]
+[node name="PostBack9" type="CSGBox3D" parent="Fence" unique_id=507245467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="PostBack10" type="CSGBox3D" parent="Fence"]
+[node name="PostBack10" type="CSGBox3D" parent="Fence" unique_id=991591973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.9, -15.9)
 use_collision = true
 size = Vector3(0.25, 1.8, 0.25)
 material = SubResource("M_wood")
 
-[node name="House" type="Node3D" parent="."]
+[node name="House" type="Node3D" parent="." unique_id=813535719]
 
-[node name="Walls" type="CSGBox3D" parent="House"]
+[node name="Walls" type="CSGBox3D" parent="House" unique_id=1029640343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, 12)
 use_collision = true
 size = Vector3(16, 5, 8)
 material = SubResource("M_house")
 
-[node name="Roof" type="CSGBox3D" parent="House"]
+[node name="Roof" type="CSGBox3D" parent="House" unique_id=998045993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5.25, 12)
 use_collision = true
 size = Vector3(17, 0.5, 9)
 material = SubResource("M_roof")
 
-[node name="Door" type="CSGBox3D" parent="House"]
+[node name="Door" type="CSGBox3D" parent="House" unique_id=1827213633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.1, 7.97)
 size = Vector3(1.2, 2.2, 0.1)
 material = SubResource("M_door")
 
-[node name="WindowL" type="CSGBox3D" parent="House"]
+[node name="WindowL" type="CSGBox3D" parent="House" unique_id=1760395230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 2.8, 7.97)
 size = Vector3(2, 1.4, 0.1)
 material = SubResource("M_window")
 
-[node name="WindowR" type="CSGBox3D" parent="House"]
+[node name="WindowR" type="CSGBox3D" parent="House" unique_id=1757625844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.8, 7.97)
 size = Vector3(2, 1.4, 0.1)
 material = SubResource("M_window")
 
-[node name="Patio" type="CSGBox3D" parent="House"]
+[node name="Patio" type="CSGBox3D" parent="House" unique_id=33481821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.05, 5.5)
 use_collision = true
 size = Vector3(8, 0.1, 5)
 material = SubResource("M_concrete")
 
-[node name="Step" type="CSGBox3D" parent="House"]
+[node name="Step" type="CSGBox3D" parent="House" unique_id=1760538147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.2, 7.6)
 use_collision = true
 size = Vector3(2, 0.2, 0.6)
 material = SubResource("M_concrete")
 
-[node name="Shed" type="Node3D" parent="."]
+[node name="Shed" type="Node3D" parent="." unique_id=85294548]
 
-[node name="ShedWalls" type="CSGBox3D" parent="Shed"]
+[node name="ShedWalls" type="CSGBox3D" parent="Shed" unique_id=1838752511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.5, -12.5)
 use_collision = true
 size = Vector3(4, 3, 3)
 material = SubResource("M_shed")
 
-[node name="ShedRoof" type="CSGBox3D" parent="Shed"]
+[node name="ShedRoof" type="CSGBox3D" parent="Shed" unique_id=661871761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.15, -12.5)
 use_collision = true
 size = Vector3(4.6, 0.3, 3.6)
 material = SubResource("M_roof")
 
-[node name="ShedDoor" type="CSGBox3D" parent="Shed"]
+[node name="ShedDoor" type="CSGBox3D" parent="Shed" unique_id=1998154694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, -10.97)
 size = Vector3(1.2, 2, 0.1)
 material = SubResource("M_door")
 
-[node name="Trees" type="Node3D" parent="."]
+[node name="Trees" type="Node3D" parent="." unique_id=542565935]
 
-[node name="Trunk0" type="CSGCylinder3D" parent="Trees"]
+[node name="Trunk0" type="CSGCylinder3D" parent="Trees" unique_id=2014045978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1.5, -9)
 use_collision = true
 radius = 0.3
@@ -249,14 +249,14 @@ height = 3.0
 sides = 12
 material = SubResource("M_trunk")
 
-[node name="Leaves0" type="CSGSphere3D" parent="Trees"]
+[node name="Leaves0" type="CSGSphere3D" parent="Trees" unique_id=342651825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 4, -9)
 use_collision = true
 radius = 1.8
 radial_segments = 10
 material = SubResource("M_leaves")
 
-[node name="Trunk1" type="CSGCylinder3D" parent="Trees"]
+[node name="Trunk1" type="CSGCylinder3D" parent="Trees" unique_id=327868671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, 3)
 use_collision = true
 radius = 0.3
@@ -264,14 +264,14 @@ height = 3.0
 sides = 12
 material = SubResource("M_trunk")
 
-[node name="Leaves1" type="CSGSphere3D" parent="Trees"]
+[node name="Leaves1" type="CSGSphere3D" parent="Trees" unique_id=1400287421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, 3)
 use_collision = true
 radius = 1.8
 radial_segments = 10
 material = SubResource("M_leaves")
 
-[node name="Trunk2" type="CSGCylinder3D" parent="Trees"]
+[node name="Trunk2" type="CSGCylinder3D" parent="Trees" unique_id=1730388568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, -13)
 use_collision = true
 radius = 0.3
@@ -279,147 +279,147 @@ height = 3.0
 sides = 12
 material = SubResource("M_trunk")
 
-[node name="Leaves2" type="CSGSphere3D" parent="Trees"]
+[node name="Leaves2" type="CSGSphere3D" parent="Trees" unique_id=1985184897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4, -13)
 use_collision = true
 radius = 1.8
 radial_segments = 10
 material = SubResource("M_leaves")
 
-[node name="Bushes" type="Node3D" parent="."]
+[node name="Bushes" type="Node3D" parent="." unique_id=1154233724]
 
-[node name="Bush0" type="CSGSphere3D" parent="Bushes"]
+[node name="Bush0" type="CSGSphere3D" parent="Bushes" unique_id=1781088449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0.5, -3)
 use_collision = true
 radius = 0.9
 radial_segments = 10
 material = SubResource("M_bush")
 
-[node name="Bush1" type="CSGSphere3D" parent="Bushes"]
+[node name="Bush1" type="CSGSphere3D" parent="Bushes" unique_id=1835658229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0.5, 2)
 use_collision = true
 radius = 0.9
 radial_segments = 10
 material = SubResource("M_bush")
 
-[node name="Bush2" type="CSGSphere3D" parent="Bushes"]
+[node name="Bush2" type="CSGSphere3D" parent="Bushes" unique_id=1299130014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0.5, -5)
 use_collision = true
 radius = 0.9
 radial_segments = 10
 material = SubResource("M_bush")
 
-[node name="Bush3" type="CSGSphere3D" parent="Bushes"]
+[node name="Bush3" type="CSGSphere3D" parent="Bushes" unique_id=846273629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0.5, 9)
 use_collision = true
 radius = 0.9
 radial_segments = 10
 material = SubResource("M_bush")
 
-[node name="Bush4" type="CSGSphere3D" parent="Bushes"]
+[node name="Bush4" type="CSGSphere3D" parent="Bushes" unique_id=573301377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 14.6)
 use_collision = true
 radius = 0.9
 radial_segments = 10
 material = SubResource("M_bush")
 
-[node name="Bush5" type="CSGSphere3D" parent="Bushes"]
+[node name="Bush5" type="CSGSphere3D" parent="Bushes" unique_id=1768163206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, 14.6)
 use_collision = true
 radius = 0.9
 radial_segments = 10
 material = SubResource("M_bush")
 
-[node name="Bush6" type="CSGSphere3D" parent="Bushes"]
+[node name="Bush6" type="CSGSphere3D" parent="Bushes" unique_id=932354252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -14.6)
 use_collision = true
 radius = 0.9
 radial_segments = 10
 material = SubResource("M_bush")
 
-[node name="PicnicTable" type="Node3D" parent="."]
+[node name="PicnicTable" type="Node3D" parent="." unique_id=551829381]
 
-[node name="Top" type="CSGBox3D" parent="PicnicTable"]
+[node name="Top" type="CSGBox3D" parent="PicnicTable" unique_id=1927891696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.9, 6)
 use_collision = true
 size = Vector3(2.4, 0.1, 1)
 material = SubResource("M_wood")
 
-[node name="BenchA" type="CSGBox3D" parent="PicnicTable"]
+[node name="BenchA" type="CSGBox3D" parent="PicnicTable" unique_id=2134913630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 5.1)
 use_collision = true
 size = Vector3(2.4, 0.08, 0.35)
 material = SubResource("M_wood")
 
-[node name="BenchB" type="CSGBox3D" parent="PicnicTable"]
+[node name="BenchB" type="CSGBox3D" parent="PicnicTable" unique_id=1133980335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 6.9)
 use_collision = true
 size = Vector3(2.4, 0.08, 0.35)
 material = SubResource("M_wood")
 
-[node name="Leg0" type="CSGBox3D" parent="PicnicTable"]
+[node name="Leg0" type="CSGBox3D" parent="PicnicTable" unique_id=301419133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.45, 5.6)
 use_collision = true
 size = Vector3(0.1, 0.9, 0.1)
 material = SubResource("M_wood")
 
-[node name="Leg1" type="CSGBox3D" parent="PicnicTable"]
+[node name="Leg1" type="CSGBox3D" parent="PicnicTable" unique_id=453171049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.45, 5.6)
 use_collision = true
 size = Vector3(0.1, 0.9, 0.1)
 material = SubResource("M_wood")
 
-[node name="Leg2" type="CSGBox3D" parent="PicnicTable"]
+[node name="Leg2" type="CSGBox3D" parent="PicnicTable" unique_id=1565088387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.45, 6.4)
 use_collision = true
 size = Vector3(0.1, 0.9, 0.1)
 material = SubResource("M_wood")
 
-[node name="Leg3" type="CSGBox3D" parent="PicnicTable"]
+[node name="Leg3" type="CSGBox3D" parent="PicnicTable" unique_id=319909672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.45, 6.4)
 use_collision = true
 size = Vector3(0.1, 0.9, 0.1)
 material = SubResource("M_wood")
 
-[node name="Puddle" type="Node3D" parent="."]
+[node name="Puddle" type="Node3D" parent="." unique_id=1092346953]
 
-[node name="Blob0" type="CSGCylinder3D" parent="Puddle"]
+[node name="Blob0" type="CSGCylinder3D" parent="Puddle" unique_id=983586448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.012, -3)
 radius = 1.3
 height = 0.02
 sides = 10
 material = SubResource("M_puddle")
 
-[node name="Blob1" type="CSGCylinder3D" parent="Puddle"]
+[node name="Blob1" type="CSGCylinder3D" parent="Puddle" unique_id=564261862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.013, -2.4)
 radius = 0.9
 height = 0.02
 sides = 10
 material = SubResource("M_puddle")
 
-[node name="Blob2" type="CSGCylinder3D" parent="Puddle"]
+[node name="Blob2" type="CSGCylinder3D" parent="Puddle" unique_id=1669267550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.014, -2.2)
 radius = 0.7
 height = 0.02
 sides = 10
 material = SubResource("M_puddle")
 
-[node name="Blob3" type="CSGCylinder3D" parent="Puddle"]
+[node name="Blob3" type="CSGCylinder3D" parent="Puddle" unique_id=1057943707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.015, -4)
 radius = 0.6
 height = 0.02
 sides = 10
 material = SubResource("M_puddle")
 
-[node name="Blob4" type="CSGCylinder3D" parent="Puddle"]
+[node name="Blob4" type="CSGCylinder3D" parent="Puddle" unique_id=2048838525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.016, -3.4)
 radius = 0.45
 height = 0.02
 sides = 10
 material = SubResource("M_puddle")
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=1043907807 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.1, 4)
 
-[node name="Zombie" parent="." instance=ExtResource("3_mob")]
+[node name="Zombie" parent="." unique_id=361172715 instance=ExtResource("3_mob")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.1, -8)
