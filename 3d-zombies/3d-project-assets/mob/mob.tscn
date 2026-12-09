@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://csjp6n2lfsuee"]
+
+[ext_resource type="PackedScene" uid="uid://dnxw1kffmbw46" path="res://3d-project-assets/mob/bat/bat_model.tscn" id="1_4hir1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_v574b"]
+radius = 0.035
+
+[node name="Mob" type="RigidBody3D" unique_id=1254843238]
+gravity_scale = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1700979149]
+shape = SubResource("SphereShape3D_v574b")
+
+[node name="bat_model" parent="." unique_id=786169140 instance=ExtResource("1_4hir1")]
