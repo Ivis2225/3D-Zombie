@@ -1,7 +1,9 @@
 extends CharacterBody3D
 
+#sprint: hold Shift on keyboard, click L3 to toggle on controller
+const SPRINT_MULTIPLIER = 1.6   # sprint speed (1.6 = 60% faster)
+
 #aim down sights (right mouse / L2)
-const SPRINT_MULTIPLYER = 10.0
 const HIP_FOV = 75.0
 const AIM_FOV = 50.0             # smaller = more zoom when aiming
 const AIM_SPEED = 12.0           # how fast you go in and out of aim
@@ -14,6 +16,7 @@ const HIP_SPREAD = 4.0   # not aiming
 const AIM_SPREAD = 0.0   # aiming in (0 = perfectly accurate)
 
 var aiming = false
+var sprint_toggled = false      # controller toggle: turns off when you let go of the stick
 var gun_hip_position = Vector3.ZERO
 var marker_hip_position = Vector3.ZERO
 
@@ -59,9 +62,16 @@ func _physics_process(delta):
 	var input_direction_2D = Input.get_vector(
 		"move_left", "move_right", "move_forward", "move_back"
 	)
-	var sprinting= Input.is_action_just_pressed("sprint") and input_direction_2D.y <0 and not aiming
+	#sprint
+	var moving_forward = input_direction_2D.y < -0.3
+	if Input.is_action_just_pressed("Sprint"):   #controller L3: flip the toggle
+		sprint_toggled = not sprint_toggled
+	if not moving_forward or aiming:             #letting go of the stick or aiming turns it off
+		sprint_toggled = false
+	var sprint_held = Input.is_action_pressed("sprint_hold")   #keyboard Shift: only while held
+	var sprinting = (sprint_held or sprint_toggled) and moving_forward and not aiming
 	if sprinting:
-		move_multiplier=SPRINT_MULTIPLYER
+		move_multiplier = SPRINT_MULTIPLIER
 	var input_direction_3D = Vector3(
 		input_direction_2D.x, 0.0, input_direction_2D.y
 	)
