@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://3d-project-assets/zombie_kit/zombies/Zombie_Basic.gltf" id="1_model"]
+[ext_resource type="Script" path="res://3d-project-assets/mob/zombie/zombie_model.gd" id="2_script"]
+
+[node name="zombie_model" instance=ExtResource("1_model")]
+script = ExtResource("2_script")

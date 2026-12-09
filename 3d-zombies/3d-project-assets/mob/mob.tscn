@@ -1,14 +1,20 @@
-[gd_scene format=3 uid="uid://csjp6n2lfsuee"]
+[gd_scene load_steps=4 format=3 uid="uid://csjp6n2lfsuee"]
 
-[ext_resource type="PackedScene" uid="uid://dnxw1kffmbw46" path="res://3d-project-assets/mob/bat/bat_model.tscn" id="1_4hir1"]
+[ext_resource type="PackedScene" path="res://3d-project-assets/mob/zombie/zombie_model.tscn" id="1_zombie"]
+[ext_resource type="Script" uid="uid://dn4auq0xgsfv5" path="res://3d-project-assets/mob/mob.gd" id="2_script"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_v574b"]
-radius = 0.035
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_zombie"]
+radius = 0.4
+height = 1.7
 
-[node name="Mob" type="RigidBody3D" unique_id=1254843238]
-gravity_scale = 0.0
+[node name="Mob" type="RigidBody3D"]
+lock_rotation = true
+script = ExtResource("2_script")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1700979149]
-shape = SubResource("SphereShape3D_v574b")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_zombie")
 
-[node name="bat_model" parent="." unique_id=786169140 instance=ExtResource("1_4hir1")]
+[node name="zombie_model" parent="." instance=ExtResource("1_zombie")]
+unique_name_in_owner = true
+transform = Transform3D(-1.25, 0, 0, 0, 1.25, 0, 0, 0, -1.25, 0, 0, 0)

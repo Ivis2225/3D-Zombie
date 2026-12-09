@@ -3,3 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bik2iblr7wcxa" path="res://3d-project-assets/player/simple_gun/gun_model.glb" id="1_4an51"]
 
 [node name="gun_model" instance=ExtResource("1_4an51")]
+
+[node name="BlueGun" parent="." index="0"]
+mesh = null

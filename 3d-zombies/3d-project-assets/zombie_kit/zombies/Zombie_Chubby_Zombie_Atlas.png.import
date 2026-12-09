@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://emiveeo3i68t"
-path.s3tc="res://.godot/imported/bat_model_bat_palette.png-21080cd2c98274692db12b7dbaecf76d.s3tc.ctex"
+uid="uid://3ggn3s5ln1in"
+path.s3tc="res://.godot/imported/Zombie_Chubby_Zombie_Atlas.png-2cb61a63daf9a7395ef9ad4d26c63a00.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "5b7c72c28e3ae7a7d279ebc2e407d44c"
+}
 
 [deps]
 
-source_file="res://3d-project-assets/mob/bat/bat_model_bat_palette.png"
-dest_files=["res://.godot/imported/bat_model_bat_palette.png-21080cd2c98274692db12b7dbaecf76d.s3tc.ctex"]
+source_file="res://3d-project-assets/zombie_kit/zombies/Zombie_Chubby_Zombie_Atlas.png"
+dest_files=["res://.godot/imported/Zombie_Chubby_Zombie_Atlas.png-2cb61a63daf9a7395ef9ad4d26c63a00.s3tc.ctex"]
 
 [params]
 

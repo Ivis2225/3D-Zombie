@@ -13,8 +13,8 @@ top_level = true
 script = ExtResource("1_sf6e1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(-1, 8.742277e-08, 3.8213714e-15, 0, -4.371139e-08, 1, 8.742277e-08, 1, 4.371139e-08, -0.009060697, 1.5033352e-10, 0.01249993)
+transform = Transform3D(-0.2, 3.019916e-08, 1.3200473e-15, 0, -8.742278e-09, 0.2, 3.019916e-08, 0.2, 8.742278e-09, -0.009060697, 1.5033352e-10, 0.01249993)
 shape = SubResource("CapsuleShape3D_sf6e1")
 
 [node name="projectile3D" parent="." instance=ExtResource("1_iflu3")]
-transform = Transform3D(-1.3351237e-08, 0, 0.3054407, 0, 0.3054407, 0, -0.3054407, 0, -1.3351237e-08, 0, 0, 0)
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, 0, 0, 0)
