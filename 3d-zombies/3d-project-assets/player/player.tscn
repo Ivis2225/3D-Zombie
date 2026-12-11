@@ -1,7 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bamksvvbdj5kn"]
 
 [ext_resource type="Script" uid="uid://dvijupcypwp2d" path="res://3d-project-assets/player/player.gd" id="1_3ssa6"]
-[ext_resource type="PackedScene" uid="uid://ci00lud2enx0t" path="res://3d-project-assets/zombie_kit/weapons/SMG.gltf" id="2_enghi"]
 [ext_resource type="Texture2D" uid="uid://dryhmso3nhf88" path="res://3d-project-assets/player/reticle.png" id="3_enghi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5vdb1"]
@@ -20,8 +19,8 @@ shape = SubResource("CapsuleShape3D_5vdb1")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3981556e-07, 0.6301681, 0.0034462216)
 
-[node name="gun_model" parent="Camera3D" instance=ExtResource("2_enghi")]
-transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, 0.4, -0.3, -0.445)
+[node name="gun_model" type="Node3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.3, -0.445)
 
 [node name="Marker3D" type="Marker3D" parent="Camera3D"]
 unique_name_in_owner = true

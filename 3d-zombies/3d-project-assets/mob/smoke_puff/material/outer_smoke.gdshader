@@ -14,10 +14,6 @@ uniform float deformation_scale = 1.0;
 
 uniform float texture_offset = 0.0;
 
-// Voronoi method credit:
-// The MIT License
-// Copyright © 2013 Inigo Quilez
-// https://www.shadertoy.com/view/ldl3Dl
 
 vec3 hash( vec3 x ){
 	x = vec3( dot(x,vec3(127.1,311.7, 74.7)),

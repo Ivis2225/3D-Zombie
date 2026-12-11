@@ -17,10 +17,6 @@ uniform float texture_offset = 0.0;
 uniform float fresnel_offset = 1.0;
 uniform float global_alpha = 1.0;
 
-// Voronoi method credit:
-// The MIT License
-// Copyright © 2013 Inigo Quilez
-// https://www.shadertoy.com/view/ldl3Dl
 
 vec3 hash( vec3 x ){
 	x = vec3( dot(x,vec3(127.1,311.7, 74.7)),

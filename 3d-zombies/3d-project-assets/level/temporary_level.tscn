@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://tyiyru2mx0y4" path="res://3d-project-assets/level/checkboard.png" id="1_cig4d"]
 [ext_resource type="PackedScene" uid="uid://bamksvvbdj5kn" path="res://3d-project-assets/player/player.tscn" id="2_ej3bj"]
 [ext_resource type="PackedScene" uid="uid://csjp6n2lfsuee" path="res://3d-project-assets/mob/mob.tscn" id="3_udxde"]
+[ext_resource type="Script" path="res://3d-project-assets/game/round_manager.gd" id="9_rounds"]
 
 [sub_resource type="Environment" id="Environment_pev5d"]
 background_mode = 1
@@ -86,5 +87,19 @@ material = SubResource("StandardMaterial3D_7l0sc")
 [node name="Player" parent="." instance=ExtResource("2_ej3bj")]
 transform = Transform3D(0.9990066, 0, -0.044560947, 0, 1, 0, 0.044560947, 0, 0.9990066, 0.29925793, 1.4964932, 26.133448)
 
-[node name="Mob" parent="." instance=ExtResource("3_udxde")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3137934, 18)
+[node name="RoundManager" type="Node" parent="."]
+script = ExtResource("9_rounds")
+
+[node name="ZombieSpawns" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Marker3D" parent="ZombieSpawns" groups=["zombie_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.7, -4)
+
+[node name="Spawn2" type="Marker3D" parent="ZombieSpawns" groups=["zombie_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.7, -4)
+
+[node name="Spawn3" type="Marker3D" parent="ZombieSpawns" groups=["zombie_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 4)
+
+[node name="Spawn4" type="Marker3D" parent="ZombieSpawns" groups=["zombie_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.7, 5)

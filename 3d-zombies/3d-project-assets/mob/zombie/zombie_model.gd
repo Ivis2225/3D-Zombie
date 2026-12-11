@@ -1,10 +1,16 @@
 extends Node3D
 
 const LOOPING = ["Walk", "Run", "Crawl", "Idle", "Run_Arms", "Jump_Idle"]
+const ALIASES = {
+	"Crawl": ["Crawl", "Walk"],
+	"Punch": ["Punch", "Attack", "Run_Attack", "Jump"],
+	"HitReact": ["HitReact", "HitReact_Left"],
+	"Run": ["Run", "Walk"],
+}
 
 @onready var animation_player: AnimationPlayer = find_child("AnimationPlayer")
 
-var one_shot_playing = false  # true while a play-once animation (like HitReact) is running
+var one_shot_playing = false
 
 const FLASH_TIME = 0.15
 var hit_material = StandardMaterial3D.new()
@@ -18,51 +24,50 @@ func _ready():
 	hit_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 
-#looping animations (Idle, Walk, Run...): ignored while a play-once animation is running
 func play(anim_name: String) -> void:
-	if one_shot_playing or not _has(anim_name):
+	var real_name = resolve(anim_name)
+	if one_shot_playing or real_name == "":
 		return
-	# already playing this one: don't restart it every frame
-	if animation_player.current_animation == anim_name:
+	if animation_player.current_animation == real_name:
 		return
-	# imported animations don't loop by default, so turn looping on for movement anims
 	if anim_name in LOOPING:
-		animation_player.get_animation(anim_name).loop_mode = Animation.LOOP_LINEAR
-	animation_player.play(anim_name, 0.2)  # 0.2s blend so animations switch smoothly
+		animation_player.get_animation(real_name).loop_mode = Animation.LOOP_LINEAR
+	animation_player.play(real_name, 0.2)
 
 
-#play an animation once from the start (HitReact, Punch, Death...)
 func play_once(anim_name: String) -> void:
-	if not _has(anim_name):
+	var real_name = resolve(anim_name)
+	if real_name == "":
 		return
-	animation_player.get_animation(anim_name).loop_mode = Animation.LOOP_NONE
+	animation_player.get_animation(real_name).loop_mode = Animation.LOOP_NONE
 	one_shot_playing = true
-	animation_player.play(anim_name, 0.1)
+	animation_player.play(real_name, 0.1)
 	animation_player.seek(0.0, true)
 
 
-#part 8: same job as bat_model.hurt() in the tutorial
 func hurt() -> void:
 	play_once("HitReact")
 	flash()                                               
 
 
-#tints every part of the zombie red for a moment
 func flash() -> void:                                                          
 	var meshes = find_children("*", "MeshInstance3D", true, false)            
 	for mesh in meshes:                                                        
 		mesh.material_overlay = hit_material                                   
-	await get_tree().create_timer(FLASH_TIME).timeout                          
-	for mesh in meshes:                                                        
-		mesh.material_overlay = null                                           
+	await get_tree().create_timer(FLASH_TIME).timeout
+	for mesh in meshes:
+		if is_instance_valid(mesh):
+			mesh.material_overlay = null                                           
 
 
 func _on_animation_finished(_anim_name):
 	one_shot_playing = false
 
 
-func _has(anim_name: String) -> bool:
-	if animation_player == null or not animation_player.has_animation(anim_name):
-		push_warning("Zombie animation not found: " + anim_name)
-		return false
-	return true
+func resolve(anim_name: String) -> String:
+	if animation_player == null:
+		return ""
+	for option in ALIASES.get(anim_name, [anim_name]):
+		if animation_player.has_animation(option):
+			return option
+	return ""
